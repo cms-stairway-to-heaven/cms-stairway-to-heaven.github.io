@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>천국의 계단 - 성경 속 영웅과 함께하는 미니게임</title>
 <meta name="description" content="다윗, 모세, 룻, 에스더 등 성경 속 인물들과 함께하는 미니게임 모음. 말씀 카드를 모으고, 암송하고, 퀴즈를 풀어보세요.">
+<meta property="og:title" content="천국의 계단 - 성경 속 영웅과 함께하는 미니게임">
+<meta property="og:description" content="다윗, 모세, 룻, 에스더 등 성경 속 인물들과 함께하는 미니게임 모음. 말씀 카드를 모으고, 암송하고, 퀴즈를 풀어보세요.">
+<meta property="og:image" content="img/bg_heaven_gate.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="img/app_icon.png">
 <style>
   :root {
     color-scheme: light dark;
@@ -94,7 +99,7 @@
     padding: 64px 20px 56px;
     text-align: center;
     color: #fff;
-    background: var(--hero-overlay), url('assets/images/backgrounds/bg_lobby.jpg') center/cover no-repeat;
+    background: var(--hero-overlay), url('img/bg_lobby.jpg') center/cover no-repeat;
   }
   .hero-icon {
     width: 96px;
@@ -221,6 +226,11 @@
     border-radius: 16px;
     padding: 22px 18px;
     box-shadow: var(--card-shadow);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .feature-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 28px rgba(60, 45, 10, 0.14);
   }
   .feature-card .emoji { font-size: 26px; margin-bottom: 10px; }
   .feature-card h3 { font-size: 15px; margin: 0 0 6px; }
@@ -245,13 +255,39 @@
     overflow: hidden;
     box-shadow: var(--card-shadow);
     text-align: center;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .char-card:not(.placeholder):hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 32px rgba(60, 45, 10, 0.16);
   }
   .char-card .portrait {
+    position: relative;
     aspect-ratio: 1 / 1;
     width: 100%;
-    object-fit: cover;
-    background: linear-gradient(160deg, var(--accent-tint, #e9dcc0), transparent);
+    overflow: hidden;
+    background-size: cover;
+    background-position: center;
   }
+  .char-card .portrait::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(0deg, rgba(0,0,0,0.45), rgba(0,0,0,0) 55%);
+  }
+  .char-card .portrait img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: bottom;
+    padding: 10px;
+    z-index: 1;
+    filter: drop-shadow(0 6px 10px rgba(0,0,0,0.35));
+    transition: transform 0.3s ease;
+  }
+  .char-card:hover .portrait img { transform: scale(1.06); }
   .char-card .info { padding: 12px 10px 16px; }
   .char-card .name { font-weight: 800; font-size: 15px; margin: 0 0 2px; }
   .char-card .subtitle { font-size: 12px; color: var(--muted); margin: 0 0 8px; }
@@ -360,14 +396,20 @@
     font-size: 12.5px;
     color: var(--muted);
   }
-  footer .foot-links {
-    display: flex;
-    justify-content: center;
-    gap: 16px;
-    margin-bottom: 12px;
-    flex-wrap: wrap;
+
+  /* Scroll reveal */
+  .feature-card, .char-card, .contact-card {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.5s ease, transform 0.5s ease, box-shadow 0.25s ease;
   }
-  footer .foot-links a { text-decoration: underline; }
+  .feature-card.in, .char-card.in, .contact-card.in {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .feature-card, .char-card, .contact-card { opacity: 1; transform: none; }
+  }
 </style>
 </head>
 <body>
@@ -375,7 +417,7 @@
   <header class="nav">
     <div class="nav-inner">
       <a class="brand" href="#top">
-        <img src="assets/icon/app_icon.png" alt="천국의 계단 아이콘">
+        <img src="img/app_icon.png" alt="천국의 계단 아이콘">
         천국의 계단
       </a>
       <nav class="links">
@@ -389,7 +431,7 @@
 
   <div id="top"></div>
   <section class="hero">
-    <img class="hero-icon" src="assets/icon/app_icon.png" alt="천국의 계단 아이콘">
+    <img class="hero-icon" src="img/app_icon.png" alt="천국의 계단 아이콘">
     <h1>성경 속 영웅들과 함께<br>미니게임으로 만나는 말씀</h1>
     <p class="tag">
       다윗, 모세, 룻, 에스더 등 성경 속 인물들의 이야기를 미니게임으로 직접
@@ -469,7 +511,9 @@
       </div>
       <div class="char-grid">
         <div class="char-card">
-          <img class="portrait" src="assets/images/characters/char_david.png" alt="다윗">
+          <div class="portrait" style="background-image:url('img/bg_david.jpg')">
+            <img src="img/char_david.png" alt="다윗">
+          </div>
           <div class="info">
             <p class="name">다윗</p>
             <p class="subtitle">목동에서 왕으로</p>
@@ -477,7 +521,9 @@
           </div>
         </div>
         <div class="char-card">
-          <img class="portrait" src="assets/images/characters/char_jacob.png" alt="야곱">
+          <div class="portrait" style="background-image:url('img/bg_jacob.jpg')">
+            <img src="img/char_jacob.png" alt="야곱">
+          </div>
           <div class="info">
             <p class="name">야곱</p>
             <p class="subtitle">씨름하는 자</p>
@@ -485,7 +531,9 @@
           </div>
         </div>
         <div class="char-card">
-          <img class="portrait" src="assets/images/characters/char_moses.png" alt="모세">
+          <div class="portrait" style="background-image:url('img/bg_moses.jpg')">
+            <img src="img/char_moses.png" alt="모세">
+          </div>
           <div class="info">
             <p class="name">모세</p>
             <p class="subtitle">광야를 건너</p>
@@ -493,7 +541,9 @@
           </div>
         </div>
         <div class="char-card">
-          <img class="portrait" src="assets/images/characters/char_peter.png" alt="베드로">
+          <div class="portrait" style="background-image:url('img/bg_peter.jpg')">
+            <img src="img/char_peter.png" alt="베드로">
+          </div>
           <div class="info">
             <p class="name">베드로</p>
             <p class="subtitle">물 위를 걷다</p>
@@ -501,7 +551,9 @@
           </div>
         </div>
         <div class="char-card">
-          <img class="portrait" src="assets/images/characters/char_ruth.png" alt="룻">
+          <div class="portrait" style="background-image:url('img/bg_ruth.jpg')">
+            <img src="img/char_ruth.png" alt="룻">
+          </div>
           <div class="info">
             <p class="name">룻</p>
             <p class="subtitle">이삭 줍는 여인</p>
@@ -509,7 +561,9 @@
           </div>
         </div>
         <div class="char-card">
-          <img class="portrait" src="assets/images/characters/char_nehemiah.png" alt="느헤미야">
+          <div class="portrait" style="background-image:url('img/bg_nehemiah.jpg')">
+            <img src="img/char_nehemiah.png" alt="느헤미야">
+          </div>
           <div class="info">
             <p class="name">느헤미야</p>
             <p class="subtitle">성벽을 다시 세우다</p>
@@ -517,7 +571,9 @@
           </div>
         </div>
         <div class="char-card">
-          <img class="portrait" src="assets/images/characters/char_deborah.png" alt="드보라">
+          <div class="portrait" style="background-image:url('img/bg_deborah.jpg')">
+            <img src="img/char_deborah.png" alt="드보라">
+          </div>
           <div class="info">
             <p class="name">드보라</p>
             <p class="subtitle">이스라엘의 사사</p>
@@ -525,7 +581,9 @@
           </div>
         </div>
         <div class="char-card">
-          <img class="portrait" src="assets/images/characters/char_esther.png" alt="에스더">
+          <div class="portrait" style="background-image:url('img/bg_esther.jpg')">
+            <img src="img/char_esther.png" alt="에스더">
+          </div>
           <div class="info">
             <p class="name">에스더</p>
             <p class="subtitle">이때를 위함이라</p>
@@ -533,7 +591,9 @@
           </div>
         </div>
         <div class="char-card">
-          <img class="portrait" src="assets/images/characters/char_elijah.png" alt="엘리야">
+          <div class="portrait" style="background-image:url('img/bg_elijah.jpg')">
+            <img src="img/char_elijah.png" alt="엘리야">
+          </div>
           <div class="info">
             <p class="name">엘리야</p>
             <p class="subtitle">불수레를 타고</p>
@@ -582,9 +642,8 @@
           문의해 주세요.
         </p>
         <div class="contact-buttons">
-          <!-- 네이버 카페 개설 후, 아래 href="#"를 카페 주소로 바꿔주세요. -->
-          <a class="btn btn-cafe" href="#">
-            <span class="cafe-logo">N</span> 카페에서 문의하기
+          <a class="btn btn-cafe" href="https://docs.google.com/forms/d/e/1FAIpQLSe8_bvQ21IxMlpO1kqsJu06kHlaYjK3cPq3PGrSSiBKpUbWJQ/viewform?usp=pp_url&entry.1594465494=%EC%B2%9C%EA%B5%AD%EC%9D%98+%EA%B3%84%EB%8B%A8" target="_blank">
+            <span class="cafe-logo">✉</span> 문의하기
           </a>
           <a class="btn btn-privacy" href="개인정보처리방침.html">
             개인정보처리방침
@@ -595,12 +654,20 @@
   </section>
 
   <footer>
-    <div class="foot-links">
-      <a href="개인정보처리방침.html">개인정보처리방침</a>
-      <a href="mailto:manna.attendance@gmail.com">manna.attendance@gmail.com</a>
-    </div>
     <div>© 2026 천국의 계단. All rights reserved.</div>
   </footer>
 
+  <script>
+    const revealEls = document.querySelectorAll('.feature-card, .char-card, .contact-card');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('in'), i * 40);
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    revealEls.forEach((el) => io.observe(el));
+  </script>
 </body>
 </html>
